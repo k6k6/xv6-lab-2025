@@ -105,3 +105,13 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+uint64
+sys_interpose(void)
+{
+  int mask;
+  char s[100];
+  argint(0,&mask);
+  argstr(1,s,100);
+  myproc()->mask = mask;
+  return 0;
+}
